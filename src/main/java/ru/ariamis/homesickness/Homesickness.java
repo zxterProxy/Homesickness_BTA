@@ -1,6 +1,7 @@
 package ru.ariamis.homesickness;
 
 import net.minecraft.core.block.Block;
+import net.minecraft.core.block.BlockLogicAir;
 import net.minecraft.core.block.Blocks;
 import net.minecraft.core.block.entity.TileEntityDispatcher;
 import net.minecraft.core.block.tag.BlockTags;
@@ -24,16 +25,20 @@ public final class Homesickness {
     public static final String ID = "homesickness";
     public static Block<StatueBlock> statue;
     public static Block<RitualBlock> circle;
+    public static Block<BlockLogicAir> portalLight;
     public static Item chalk;
 
     private Homesickness() {}
 
     public static void registerBlocks() {
         statue = Blocks.register(ID + ":statue", ID + ".statue", 3700, StatueBlock::new)
-            .withEntity(StatueTile::new).withHardness(2f).withLightBlock(0)
+            .withEntity(StatueTile::new).withHardness(2f).withLightBlock(0).withLightEmission(4)
             .withTags(BlockTags.MINEABLE_BY_PICKAXE);
         circle = Blocks.register(ID + ":magic_circle", ID + ".magic_circle", 3701, RitualBlock::new)
             .withEntity(RitualTile::new).withHardness(0f).withLightBlock(0).withDisabledStats();
+        portalLight = Blocks.register(ID + ":portal_light", ID + ".portal_light", 3702, BlockLogicAir::new)
+            .withEntity(PortalLightTile::new).withLightBlock(0).withLightEmission(7).withDisabledStats();
+        TileEntityDispatcher.addMapping(PortalLightTile.class, NamespaceID.getPermanent(ID, "portal_light"));
         TileEntityDispatcher.addMapping(StatueTile.class, NamespaceID.getPermanent(ID, "statue"));
         TileEntityDispatcher.addMapping(RitualTile.class, NamespaceID.getPermanent(ID, "magic_circle"));
     }

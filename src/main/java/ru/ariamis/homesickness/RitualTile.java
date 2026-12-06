@@ -16,6 +16,7 @@ public final class RitualTile extends PortalTile {
     @Override public void tick() {
         if (worldObj == null || worldObj.isClientSide) return;
         if (!intact()) {
+            removePortalLight();
             expire();
             return;
         }

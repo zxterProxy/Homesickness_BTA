@@ -15,5 +15,6 @@ abstract class BlockModelsMixin {
         var dispatcher = (BlockModelDispatcher) (Object) this;
         dispatcher.addDispatch(new BlockModelEmpty<>(Homesickness.statue).setAllTextures("minecraft:block/stone"));
         dispatcher.addDispatch(new BlockModelEmpty<>(Homesickness.circle));
+        dispatcher.addDispatch(new BlockModelEmpty<>(Homesickness.portalLight));
     }
 }
