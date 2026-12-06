@@ -1,0 +1,13 @@
+tile.homesickness:statue.name=Waystone Statue
+tile.homesickness:statue.desc=Name the statue to make it a portal destination.
+item.homesickness.magical_chalk.name=Magical Chalk
+item.homesickness.magical_chalk.desc=Draws a circle on a 2 x 2 surface. Drop gold inside to open a portal.
+homesickness.name.title=Name this destination
+homesickness.name.placeholder=Destination name
+homesickness.name.save=Name statue
+homesickness.close=Close
+homesickness.travel.title=Portal destinations
+homesickness.travel.empty=No named statues yet
+homesickness.travel.missing=The destination statue is gone or unavailable.
+homesickness.travel.blocked=There is no safe space beside that statue.
+homesickness.circle.space=The circle needs four clear blocks on a 2 x 2 surface.

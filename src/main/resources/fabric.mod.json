@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "authors": ["zxterProxy", "Givler"],
+  "description": "This mod was made by the Ariamis team specifically for BTA.",
+  "contact": {
+    "homepage": "https://ariamis.cc/",
+    "discord": "https://discord.com/invite/D4xfqrb3FJ"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "client": ["ru.ariamis.homesickness.client.HomesicknessClient"],
+    "server": ["ru.ariamis.homesickness.server.HomesicknessServer"]
+  },
+  "mixins": ["homesickness.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${fabricloader}",
+    "minecraft": "8.0.1",
+    "java": ">=${java}"
+  }
+}

@@ -1,0 +1,13 @@
+tile.homesickness:statue.name=Статуя путника
+tile.homesickness:statue.desc=Дайте статуе имя, чтобы она стала точкой телепортации.
+item.homesickness.magical_chalk.name=Магический мелок
+item.homesickness.magical_chalk.desc=Рисует круг на площадке 2 × 2. Бросьте золото в круг, чтобы открыть портал.
+homesickness.name.title=Название точки телепортации
+homesickness.name.placeholder=Введите название
+homesickness.name.save=Назвать статую
+homesickness.close=Закрыть
+homesickness.travel.title=Точки телепортации
+homesickness.travel.empty=Пока нет статуй с именами
+homesickness.travel.missing=Статуя назначения исчезла или недоступна.
+homesickness.travel.blocked=Возле этой статуи нет безопасного места.
+homesickness.circle.space=Для круга нужна свободная площадка 2 × 2.
