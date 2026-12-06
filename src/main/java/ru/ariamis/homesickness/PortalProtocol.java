@@ -2,6 +2,7 @@ package ru.ariamis.homesickness;
 
 import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.player.Player;
+import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.net.packet.PacketCustomPayload;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
@@ -39,7 +40,7 @@ public final class PortalProtocol {
         void write(DataOutputStream out) throws IOException;
     }
 
-    private record Session(int token, World world, TilePos source, boolean naming, List<Waypoints.Key> points) {}
+    private record Session(int token, World world, TilePos source, String originalName, List<Waypoints.Key> points) {}
 
     private static final Map<Player, Session> sessions = new WeakHashMap<>();
     private static int nextToken;
@@ -64,16 +65,17 @@ public final class PortalProtocol {
         return new DataInputStream(new ByteArrayInputStream(packet.data == null ? new byte[0] : packet.data));
     }
 
-    static void openName(Player player, Waypoints.Key key) {
-        Session session = new Session(++nextToken, player.world, key.pos(), true, List.of());
+    static void openName(Player player, StatueTile statue) {
+        String originalName = statue.name;
+        Session session = new Session(++nextToken, player.world, new TilePos(statue.tilePos), originalName, List.of());
         sessions.put(player, session);
-        platform.show(player, packet(NAME, session.token, out -> {}));
+        platform.show(player, packet(NAME, session.token, out -> out.writeUTF(originalName)));
     }
 
     static void openTravel(Player player, PortalTile portal) {
         var points = new ArrayList<>(Waypoints.get(player.world).names.keySet());
         if (portal instanceof StatueTile) points.remove(StatueBlock.statueKey(player.world, portal.tilePos));
-        Session session = new Session(++nextToken, player.world, new TilePos(portal.tilePos), false, points);
+        Session session = new Session(++nextToken, player.world, new TilePos(portal.tilePos), null, points);
         sessions.put(player, session);
         showPage(player, session, 0);
     }
@@ -105,18 +107,20 @@ public final class PortalProtocol {
                 || !player.isAlive() || !player.getGamemode().canInteract()) return;
 
             var tile = session.world.getTileEntity(session.source);
-            if (session.naming && type == NAME && tile instanceof StatueTile statue) {
+            if (session.originalName != null && type == NAME && tile instanceof StatueTile statue) {
                 String name = in.readUTF().strip();
                 if (name.isEmpty() || name.length() > MAX_NAME || name.indexOf('§') >= 0
                     || name.codePoints().anyMatch(Character::isISOControl)
-                    || !statue.name.isEmpty() || session.source.distanceSquared(player) > 64) return;
+                    || !session.originalName.equals(statue.name) || session.source.distanceSquared(player) > 64) return;
+                ItemStack held = player.inventory.getCurrentItem();
+                if (!statue.name.isEmpty() && (held == null || held.getItem() != Homesickness.chalk)) return;
                 statue.name = name;
                 Waypoints.get(session.world).register(StatueBlock.statueKey(session.world, session.source), name);
                 statue.sync();
                 sessions.remove(player);
                 return;
             }
-            if (session.naming || !(tile instanceof PortalTile portal) || !portal.isOpen()
+            if (session.originalName != null || !(tile instanceof PortalTile portal) || !portal.isOpen()
                 || !portal.contains(player)) return;
             int choice = in.readInt();
             if (type == PAGE) showPage(player, session, choice);

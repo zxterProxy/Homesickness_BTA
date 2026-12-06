@@ -11,3 +11,6 @@ homesickness.travel.empty=Пока нет статуй с именами
 homesickness.travel.missing=Статуя назначения исчезла или недоступна.
 homesickness.travel.blocked=Возле этой статуи нет безопасного места.
 homesickness.circle.space=Для круга нужна свободная площадка 2 × 2.
+
+homesickness.name.rename_title=Переименовать точку телепортации
+homesickness.name.rename=Переименовать

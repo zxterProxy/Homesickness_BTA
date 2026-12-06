@@ -73,12 +73,14 @@ public final class StatueBlock extends BlockLogic {
 
     @Override
     public boolean onInteracted(World world, TilePosc pos, Player player, Side side, double u, double v) {
+        ItemStack held = player.inventory.getCurrentItem();
+        if (held != null && held.getItem() == Homesickness.chalk) return false;
         if (world.isClientSide) return true;
-        if (player.isSneaking() && player.inventory.getCurrentItem() == null) {
+        if (player.isSneaking() && held == null) {
             int data = world.getBlockData(pos);
             world.setBlockDataNotify(pos, (data + 1) % 6);
         } else if (world.getTileEntity(pos) instanceof StatueTile statue && statue.name.isEmpty()) {
-            PortalProtocol.openName(player, statueKey(world, pos));
+            PortalProtocol.openName(player, statue);
         }
         return true;
     }

@@ -9,31 +9,35 @@ import ru.ariamis.homesickness.PortalProtocol;
 
 final class NameScreen extends Screen {
     private final int token;
+    private final String originalName;
     private TextFieldElement name;
     private ButtonElement save;
 
-    NameScreen(int token) { this.token = token; }
+    NameScreen(int token, String originalName) {
+        this.token = token;
+        this.originalName = originalName;
+    }
 
     static String text(String key) { return I18n.getInstance().translateKey("homesickness." + key); }
 
     @Override public void init() {
         int x = width / 2 - 100, y = height / 2;
-        String current = name == null ? "" : name.getText();
+        String current = name == null ? originalName : name.getText();
         name = new TextFieldElement(this, fontRenderer, x, y - 12, 200, 20, current, text("name.placeholder"));
         name.setMaxStringLength(PortalProtocol.MAX_NAME);
         name.setFocused(true);
-        save = add(new ButtonElement(0, x, y + 18, 98, 20, text("name.save")));
+        save = add(new ButtonElement(0, x, y + 18, 98, 20, text(originalName.isEmpty() ? "name.save" : "name.rename")));
         add(new ButtonElement(1, x + 102, y + 18, 98, 20, text("close")));
     }
 
     @Override public void tick() {
         name.updateCursorCounter();
-        save.enabled = !name.getText().isBlank();
+        save.enabled = canSaveName();
     }
 
     @Override public void render(int x, int y, float partial) {
         renderBackground();
-        drawStringCenteredShadow(fontRenderer, text("name.title"), width / 2, height / 2 - 34, 0xffffff);
+        drawStringCenteredShadow(fontRenderer, text(originalName.isEmpty() ? "name.title" : "name.rename_title"), width / 2, height / 2 - 34, 0xffffff);
         name.drawTextBox();
         super.render(x, y, partial);
     }
@@ -54,9 +58,14 @@ final class NameScreen extends Screen {
         else mc.displayScreen(null);
     }
 
-    private void submit() {
+    private boolean canSaveName() {
         String value = name.getText().strip();
-        if (value.isEmpty()) return;
+        return !value.isEmpty() && !value.equals(originalName);
+    }
+
+    private void submit() {
+        if (!canSaveName()) return;
+        String value = name.getText().strip();
         mc.displayScreen(null);
         HomesicknessClient.send(PortalProtocol.packet(PortalProtocol.NAME, token, out -> out.writeUTF(value)));
     }

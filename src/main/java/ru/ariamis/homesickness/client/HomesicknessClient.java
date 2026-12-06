@@ -89,7 +89,7 @@ public final class HomesicknessClient implements ClientModInitializer, PortalPro
             int type = in.readUnsignedByte();
             int token = in.readInt();
             if (type == PortalProtocol.NAME) {
-                mc.displayScreen(new NameScreen(token));
+                mc.displayScreen(new NameScreen(token, in.available() == 0 ? "" : in.readUTF()));
             } else if (type == PortalProtocol.LIST) {
                 int page = in.readInt(), pages = in.readInt(), count = in.readUnsignedByte();
                 var rows = new ArrayList<WaypointScreen.Row>(count);

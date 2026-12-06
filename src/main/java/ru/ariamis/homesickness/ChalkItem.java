@@ -18,6 +18,12 @@ final class ChalkItem extends Item {
     @Override
     public boolean onUseOnBlock(ItemStack stack, World world, Player player, TilePosc block,
                                 Side side, double hitX, double hitY) {
+        if (world.getBlockType(block) == Homesickness.statue) {
+            if (!world.isClientSide && world.getTileEntity(block) instanceof StatueTile statue) {
+                PortalProtocol.openName(player, statue);
+            }
+            return true;
+        }
         if (side != Side.TOP) return false;
         TilePos anchor = findAnchor(world, block);
         if (anchor == null) {

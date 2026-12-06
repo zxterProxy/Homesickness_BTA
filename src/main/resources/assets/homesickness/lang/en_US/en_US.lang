@@ -11,3 +11,6 @@ homesickness.travel.empty=No named statues yet
 homesickness.travel.missing=The destination statue is gone or unavailable.
 homesickness.travel.blocked=There is no safe space beside that statue.
 homesickness.circle.space=The circle needs four clear blocks on a 2 x 2 surface.
+
+homesickness.name.rename_title=Rename this destination
+homesickness.name.rename=Rename
