@@ -6,11 +6,8 @@ import net.minecraft.core.block.Blocks;
 import net.minecraft.core.block.entity.TileEntityDispatcher;
 import net.minecraft.core.block.tag.BlockTags;
 import net.minecraft.core.data.registry.Registries;
-import net.minecraft.core.data.registry.recipe.RecipeGroup;
-import net.minecraft.core.data.registry.recipe.RecipeNamespace;
 import net.minecraft.core.data.registry.recipe.RecipeRegistry;
 import net.minecraft.core.data.registry.recipe.RecipeSymbol;
-import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCrafting;
 import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCraftingShaped;
 import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCraftingShapeless;
 import net.minecraft.core.item.Item;
@@ -50,9 +47,6 @@ public final class Homesickness {
     public static void registerRecipes() {
         Registries.NAMESPACES.register(ID, ID);
         RecipeRegistry recipes = Registries.RECIPES;
-        RecipeNamespace namespace = new RecipeNamespace();
-        namespace.register("workbench", new RecipeGroup<RecipeEntryCrafting<?, ?>>(recipes.WORKBENCH.getMachine()));
-        recipes.register(ID, namespace);
 
         var stones = new ArrayList<ItemStack>();
         for (Block<?> block : Blocks.blocksList) {

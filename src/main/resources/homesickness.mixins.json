@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "ru.ariamis.homesickness.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": ["BlocksMixin", "ItemsMixin", "RegistriesMixin"],
+  "mixins": ["BlocksMixin", "ItemsMixin", "RegistriesMixin", "RecipeRegistryMixin"],
   "client": ["ClientPacketMixin", "BlockModelsMixin", "ItemModelsMixin", "TileRenderersMixin", "CreativeMixin"],
   "server": ["ServerPacketMixin"],
   "injectors": {"defaultRequire": 1}
