@@ -16,6 +16,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
 public final class PortalRenderer extends TileEntityRenderer<PortalTile> {
+    private static final int CLOSING_TICKS = 14;
     private static final String ASSETS = "/assets/homesickness/";
     private static final float[][][] STATUE = load("statue");
     private static final float[][][] CIRCLE = load("magic_circle");
@@ -54,32 +55,33 @@ public final class PortalRenderer extends TileEntityRenderer<PortalTile> {
     }
 
     private void draw(TessellatorGeneral t, PortalTile tile, double x, double y, double z, float partial) {
+        double now = tile.openedAt < 0 ? 0 : tile.renderTick(partial);
+        float closingScale = tile.closesAt < 0 ? 1f
+            : (float) Math.max(0, Math.min(1, (tile.closesAt - now) / CLOSING_TICKS));
         if (tile instanceof StatueTile) {
             bindTexture(ASSETS + "textures/model/statue.png");
             Matrix4f transform = statueTransform(tile.getBlockMeta());
             for (float[][] element : STATUE) {
                 mesh(t, element, transform, x, y, z, 0xffffff, 1f, false);
             }
-        } else if (tile instanceof RitualTile) {
+        } else if (tile instanceof RitualTile && closingScale > 0) {
             bindTexture(ASSETS + "textures/model/magic_circle.png");
-            mesh(t, CIRCLE[0], new Matrix4f(), x + 1, y + .02, z + 1, 0xffffff, 1f, true);
+            Matrix4f circleScale = new Matrix4f().scale(closingScale, 1, closingScale);
+            mesh(t, CIRCLE[0], circleScale, x + 1, y + .02, z + 1, 0xffffff, 1f, true);
         }
 
-        if (tile.openedAt < 0) return;
+        if (tile.openedAt < 0 || closingScale <= 0) return;
         double cx = x + tile.centerX() - tile.tilePos.x();
         double cy = y + tile.centerY() - tile.tilePos.y();
         double cz = z + tile.centerZ() - tile.tilePos.z();
-        double now = tile.renderTick(partial);
         double age = now - tile.openedAt;
-        double timeLeft = tile.closesAt < 0 ? 200 : tile.closesAt - now;
-        if (timeLeft <= 0) return;
         if (age < 0) {
             spiral(t, cx, cy, cz, 1 + age / PortalTile.OPENING_TICKS);
             if (age < -12) return;
         }
 
         float scale = (float) Math.min(1, Math.max(.01, (age + 12) / 18));
-        scale *= (float) Math.min(1, timeLeft / 14);
+        scale *= closingScale;
         float yaw = (float) Math.toRadians(-renderDispatcher.viewLerpYaw);
         bindTexture(ASSETS + "textures/model/portal.png");
         boolean depthMask = GLRenderer.getDepthMask();
