@@ -10,7 +10,7 @@ Install Babric for BTA **0.18.4-bta.11** or later and place the Homesickness JAR
 
 ## How to use portals
 
-1. Craft a statue with eight stone blocks around a gold block. Place it and right-click to name the destination. Sneak-right-click with an empty hand to rotate it.
+1. Craft a statue with eight cobblestone blocks around a gold block. Place it and right-click to name the destination. Sneak-right-click with an empty hand to rotate it.
 2. Craft magical chalk from a pebble and leather. The chalk can draw six circles. Right-click a named statue with the chalk to rename it without spending a use. Right-click the top of a block on a clear 2×2 surface to draw a circle.
 3. Throw a gold item into the circle. When the portal opens, enter it and select a destination.
 4. An arrival portal opens near the destination statue, in front of it when there is room. The source portal stays open for ten seconds after its first use.
