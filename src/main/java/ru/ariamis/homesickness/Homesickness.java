@@ -3,6 +3,7 @@ package ru.ariamis.homesickness;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.Blocks;
 import net.minecraft.core.block.entity.TileEntityDispatcher;
+import net.minecraft.core.block.tag.BlockTags;
 import net.minecraft.core.data.registry.Registries;
 import net.minecraft.core.data.registry.recipe.RecipeGroup;
 import net.minecraft.core.data.registry.recipe.RecipeNamespace;
@@ -29,7 +30,8 @@ public final class Homesickness {
 
     public static void registerBlocks() {
         statue = Blocks.register(ID + ":statue", ID + ".statue", 3700, StatueBlock::new)
-            .withEntity(StatueTile::new).withHardness(2f).withLightBlock(0);
+            .withEntity(StatueTile::new).withHardness(2f).withLightBlock(0)
+            .withTags(BlockTags.MINEABLE_BY_PICKAXE);
         circle = Blocks.register(ID + ":magic_circle", ID + ".magic_circle", 3701, RitualBlock::new)
             .withEntity(RitualTile::new).withHardness(0f).withLightBlock(0).withDisabledStats();
         TileEntityDispatcher.addMapping(StatueTile.class, NamespaceID.getPermanent(ID, "statue"));

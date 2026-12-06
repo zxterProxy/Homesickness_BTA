@@ -31,7 +31,8 @@ On Linux and macOS, use `./gradlew build`. The playable JAR is in `build/libs`. 
 
 This mod was made by the Ariamis team specifically for BTA.
 
-- Authors **zxterProxy** and **Givler**
+- **zxterProxy** · [X.com](https://x.com/zxterProxy) · [Boosty](https://boosty.to/zxterproxy)
+- **Givler** · [X.com](https://x.com/Givlersp) · [Boosty](https://boosty.to/givler)
 - [Ariamis website](https://ariamis.cc/)
 - [Ariamis Discord](https://discord.com/invite/D4xfqrb3FJ)
 

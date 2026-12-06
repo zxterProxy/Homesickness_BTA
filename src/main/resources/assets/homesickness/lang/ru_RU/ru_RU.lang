@@ -1,5 +1,5 @@
-tile.homesickness:statue.name=Статуя путника
-tile.homesickness:statue.desc=Дайте статуе имя, чтобы она стала точкой телепортации.
+tile.homesickness\:statue.name=Статуя путника
+tile.homesickness\:statue.desc=Дайте статуе имя, чтобы она стала точкой телепортации.
 item.homesickness.magical_chalk.name=Магический мелок
 item.homesickness.magical_chalk.desc=Рисует круг на площадке 2 × 2. Бросьте золото в круг, чтобы открыть портал.
 homesickness.name.title=Название точки телепортации

@@ -1,5 +1,5 @@
-tile.homesickness:statue.name=Waystone Statue
-tile.homesickness:statue.desc=Name the statue to make it a portal destination.
+tile.homesickness\:statue.name=Waystone Statue
+tile.homesickness\:statue.desc=Name the statue to make it a portal destination.
 item.homesickness.magical_chalk.name=Magical Chalk
 item.homesickness.magical_chalk.desc=Draws a circle on a 2 x 2 surface. Drop gold inside to open a portal.
 homesickness.name.title=Name this destination

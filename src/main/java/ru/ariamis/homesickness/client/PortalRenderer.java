@@ -83,7 +83,8 @@ public final class PortalRenderer extends TileEntityRenderer<PortalTile> {
         float yaw = (float) Math.toRadians(-renderDispatcher.viewLerpYaw);
         bindTexture(ASSETS + "textures/model/portal.png");
         boolean depthMask = GLRenderer.getDepthMask();
-        GLRenderer.setDepthMask(false);
+        // Drawn portal texels must occlude tile entities rendered afterwards.
+        GLRenderer.setDepthMask(true);
         try {
             /* The camera looks toward positive local Z. Draw the farther layer first. */
             for (int i = 0; i < PORTAL.length; i++) {

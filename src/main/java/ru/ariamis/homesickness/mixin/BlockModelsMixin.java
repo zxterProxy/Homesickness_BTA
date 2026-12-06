@@ -13,7 +13,7 @@ abstract class BlockModelsMixin {
     @Inject(method = "reload", at = @At("RETURN"))
     private void homesickness$register(CallbackInfo ci) {
         var dispatcher = (BlockModelDispatcher) (Object) this;
-        dispatcher.addDispatch(new BlockModelEmpty<>(Homesickness.statue));
+        dispatcher.addDispatch(new BlockModelEmpty<>(Homesickness.statue).setAllTextures("minecraft:block/stone"));
         dispatcher.addDispatch(new BlockModelEmpty<>(Homesickness.circle));
     }
 }
